@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base href="/NextGen/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Front On 24K · Visor 3D</title>
+<style>
+  @font-face { font-family: "Barlow Condensed"; font-weight: 900; font-style: italic; src: url("fonts/BarlowCondensed-900i.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 600; font-style: normal; src: url("fonts/BarlowCondensed-600.woff2") format("woff2"); }
+  :root { --ink: #14161a; --mute: #6c727c; --line: rgba(20, 22, 26, .12); --red: #d0182a; --panel: rgba(255, 255, 255, .78); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f3f4f6; color: var(--ink);
+    font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; font-weight: 600; -webkit-font-smoothing: antialiased; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; }
+  canvas.drag { cursor: grabbing; }
+  header { position: fixed; left: 28px; top: 22px; pointer-events: none; user-select: none; }
+  header h1 { margin: 0; font-weight: 900; font-style: italic; font-size: 34px; line-height: .95; letter-spacing: .01em; }
+  header h1 b { color: var(--red); font-weight: 900; }
+  header p { margin: 6px 0 0; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+  .bar { position: fixed; left: 50%; bottom: 22px; width: max-content; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center;
+    max-width: calc(100vw - 24px); }
+  .group { display: flex; padding: 4px; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 6px 24px rgba(20, 22, 26, .08); }
+  button { font: inherit; font-size: 13.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); background: transparent; border: 0;
+    padding: 8px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background .18s, color .18s; }
+  button:hover { color: var(--ink); }
+  button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .hint { position: fixed; right: 28px; top: 26px; text-align: right; font-size: 14.5px; letter-spacing: .04em; color: var(--mute);
+    line-height: 1.7; pointer-events: none; user-select: none; }
+  #load { position: fixed; inset: 0; display: grid; place-items: center; background: #f3f4f6; transition: opacity .5s; z-index: 5; }
+  #load.done { opacity: 0; pointer-events: none; }
+  #load div { width: min(320px, 70vw); text-align: center; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+  #load i { display: block; height: 2px; margin-top: 14px; background: var(--line); position: relative; overflow: hidden; }
+  #load i::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .2s; }
+  @media (max-width: 720px) {
+    header { left: 18px; top: 16px; } header h1 { font-size: 26px; } .hint { display: none; }
+    .bar { bottom: 16px; gap: 8px; } button { font-size: 13px; padding: 9px 12px; letter-spacing: .1em; }
+  }
+  @media(max-width:375px) {
+    .bar { bottom:10px; gap:5px }
+    button { padding:9px clamp(4px, 2vw, 8px); letter-spacing:.05em }
+  }
+  @media(max-height:500px) {
+    .bar { bottom:6px; gap:4px }
+    .hint { display:none }
+    button { padding:6px; letter-spacing:.04em }
+  }
+</style>
+
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Visor 3D de la paleta"></canvas>
+<header>
+  <h1>FRONT ON <b>24K</b></h1>
+  <p>Visor 3D</p>
+</header>
+<div class="hint">Arrastra · girar<br>Rueda o pellizco · zoom<br>Clic derecho o dos dedos · mover<br>Doble clic · acercar a un detalle</div>
+<div class="bar">
+  <div class="group" role="group" aria-label="Grip">
+    <button id="g1" aria-pressed="true">Con grip</button>
+    <button id="g0" aria-pressed="false">Sin grip</button>
+  </div>
+  <div class="group" role="group" aria-label="Vistas">
+    <button data-view="todo">Completa</button>
+    <button data-view="cara">Cara</button>
+    <button data-view="canto">Canto</button>
+    <button data-view="corazon">Corazón</button>
+    <button data-view="mango">Mango</button>
+  </div>
+</div>
+<div id="load"><div><span id="lt">Cargando experiencia</span><i></i></div></div>
+<script type="module" src="view.js"></script>
+</body>
+</html>
