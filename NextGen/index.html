@@ -8,7 +8,7 @@
 <style>
   @font-face { font-family: "Barlow Condensed"; font-weight: 900; font-style: italic; src: url("fonts/BarlowCondensed-900i.woff2") format("woff2"); }
   @font-face { font-family: "Barlow Condensed"; font-weight: 600; font-style: normal; src: url("fonts/BarlowCondensed-600.woff2") format("woff2"); }
-  :root { --ink: #14161a; --mute: #6c727c; --line: rgba(20, 22, 26, .12); --red: #d0182a; --panel: rgba(255, 255, 255, .78); }
+  :root { --ink: #14161a; --mute: #565e69; --line: rgba(20, 22, 26, .12); --red: #d0182a; --panel: rgba(255, 255, 255, .78); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #f3f4f6; color: var(--ink);
     font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; font-weight: 600; -webkit-font-smoothing: antialiased; }
@@ -47,6 +47,40 @@
     .hint { display:none }
     button { padding:6px; letter-spacing:.04em }
   }
+
+  .bar {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    width:min(368px,calc(100% - 24px)); gap:8px 12px;
+    bottom:max(16px,env(safe-area-inset-bottom)); --control:40px;
+  }
+  .group { border:0; background:rgba(255,255,255,.93); min-width:0; }
+  .views { grid-column:1/-1 }
+  .group button { flex:1 1 auto; padding:0 6px; height:var(--control); letter-spacing:.08em; touch-action:manipulation }
+  .bar .finishes { padding-inline:10px; gap:0 }
+  .bar [data-finish] { display:grid; place-items:center; padding:0; background:transparent; position:relative }
+  [data-finish]::before {
+    content:""; width:24px; height:24px; border-radius:50%;
+    background:linear-gradient(125deg,var(--metal) 58%,var(--trim) 60% 77%,#20242a 79%);
+    transition:transform .16s ease-out;
+  }
+  [data-finish]::after {
+    content:""; position:absolute; width:30px; height:30px; border-radius:50%;
+    border:2px solid transparent; transition:border-color .16s;
+  }
+  [data-finish][aria-pressed="true"]::after { border-color:var(--ink) }
+  @media(hover:hover) { [data-finish]:hover::before { transform:scale(1.08) } }
+  @media(max-width:365px) {
+    .bar { gap:8px; width:calc(100% - 16px); max-width:none; bottom:max(8px,env(safe-area-inset-bottom)) }
+    .group button { padding:0 3px; font-size:12px;letter-spacing:.04em }
+    .bar .finishes {padding-inline:6px}
+  }
+  @media(min-width:700px) and (max-height:540px) {
+    .bar {width:min(744px,calc(100% - 28px));grid-template-columns:1fr 1fr 2.1fr;gap:8px;bottom:8px;--control:36px}
+    .views {grid-column:auto}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    [data-finish]::after,[data-finish]::before {transition:none}
+  }
 </style>
 
 </head>
@@ -62,10 +96,15 @@
     <button id="g1" aria-pressed="true">Con grip</button>
     <button id="g0" aria-pressed="false">Sin grip</button>
   </div>
-  <div class="group" role="group" aria-label="Vistas">
+  <div class="group finishes" role="group" aria-label="Acabado">
+    <button type="button" data-finish="plata" aria-label="Plata con rojo" aria-pressed="true" style="--metal:#b6bbc1;--trim:#d80620"></button>
+    <button type="button" data-finish="oceano" aria-label="Océano con turquesa" aria-pressed="false" style="--metal:#36577e;--trim:#44f3d8"></button>
+    <button type="button" data-finish="bronce" aria-label="Bronce con naranja" aria-pressed="false" style="--metal:#b79476;--trim:#ff581e"></button>
+  </div>
+  <div class="group views" role="group" aria-label="Vistas">
     <button data-view="todo">Completa</button>
     <button data-view="cara">Cara</button>
-    <button data-view="canto">Canto</button>
+    <button data-view="canto">Perfil</button>
     <button data-view="corazon">Corazón</button>
     <button data-view="mango">Mango</button>
   </div>
